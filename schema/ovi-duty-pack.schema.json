@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ovi:duty-pack:v1",
+  "title": "Ovi Duty Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "summary", "instructions", "schedule", "capabilities", "approval", "never", "budget", "evidence"],
+  "properties": {
+    "schemaVersion": {"const": "ovi-duty-pack/v1"},
+    "id": {"type": "string", "maxLength": 100},
+    "name": {"type": "string", "minLength": 1, "maxLength": 72},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 160},
+    "instructions": {"type": "string", "minLength": 1, "maxLength": 1600},
+    "schedule": {"type": "string", "minLength": 1, "maxLength": 100},
+    "capabilities": {"type": "array", "uniqueItems": true, "items": {"enum": ["read_web", "read_files", "write_report", "message_owner", "external_changes"]}},
+    "approval": {"type": "string", "minLength": 1, "maxLength": 600},
+    "never": {"type": "string", "maxLength": 600},
+    "budget": {"type": "string", "maxLength": 120},
+    "evidence": {"type": "string", "minLength": 1, "maxLength": 600}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "ovi-duty-pack/v1",
+  "exportedAt": "2026-12-13T16:13:12.552Z",
+  "pack": {
+    "schemaVersion": "ovi-duty-pack/v1",
+    "id": "demo-morning-health",
+    "name": "Morning service health check",
+    "summary": "Spot a change in public service status before the workday starts.",
+    "instructions": "On each weekday morning, check the public status pages in the owner’s approved list. Compare each result with the last saved report. Record the source URL, check time, current state and any change. Stop after producing the report; do not change service settings.",
+    "schedule": "Every weekday morning",
+    "capabilities": [
+      "read_web",
+      "write_report",
+      "message_owner"
+    ],
+    "approval": "Ask before contacting any service provider or changing an account.",
+    "never": "Never log in, alter settings, share credentials or claim a service is healthy without checking its source.",
+    "budget": "One run each weekday; stop after 10 minutes.",
+    "evidence": "A timestamped report with every checked source URL, observed status and a comparison to the previous report."
+  }
+}

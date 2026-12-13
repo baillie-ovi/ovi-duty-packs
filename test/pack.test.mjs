@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {examples,validatePack,exportPack,parsePack,portability} from '../pack.mjs';
+test('all examples satisfy the schema and declare meaningful evidence',()=>{for(const p of examples){assert.equal(validatePack(p).ok,true);assert.ok(p.evidence.length>20)}});
+test('missing required fields are rejected',()=>{const p={...examples[0],evidence:' '};const r=validatePack(p);assert.equal(r.ok,false);assert.ok(r.fields.includes('evidence'))});
+test('unknown capability is rejected',()=>{const p={...examples[0],capabilities:['run_shell']};assert.equal(validatePack(p).ok,false)});
+test('export excludes chat history, secrets and runtime settings',()=>{const p={...examples[0],apiKey:'SECRET',conversation:[{text:'private'}],runtimeConfig:{autoEnable:true}};const raw=exportPack(p);assert.ok(!raw.includes('SECRET'));assert.ok(!raw.includes('private'));assert.ok(!raw.includes('autoEnable'));assert.equal(parsePack(raw).ok,true)});
+test('imports reject unknown capabilities instead of silently changing a duty',()=>{const p={...examples[0],capabilities:['read_web','execute_code']};const raw=JSON.stringify({schemaVersion:'ovi-duty-pack/v1',pack:p,autoEnable:true});const result=parsePack(raw);assert.equal(result.ok,false);assert.match(result.error,/known options/)});
+test('oversized and malformed imports fail closed',()=>{assert.equal(parsePack('{').ok,false);assert.equal(parsePack(' '.repeat(100001)).ok,false)});
+test('portability is explicitly manual and runtime-neutral',()=>{for(const row of portability(examples[0]))assert.equal(row.status,'MANUAL REVIEW');assert.deepEqual(portability(examples[0]).map(r=>r.runtime),['Hermes Agent','OpenClaw'])});
+test('unknown schema version is rejected',()=>assert.equal(validatePack({...examples[0],schemaVersion:'v9'}).ok,false));
